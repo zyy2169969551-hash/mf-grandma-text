@@ -1,20 +1,26 @@
-"""Grandma's Funniest One-Liner — entry for make.fun.
+"""Grandma's funniest one-liner text."""
 
-Writes the entry to output/entry.txt and prints it.
-"""
+ENTRY = "Honey, I learned emojis: soup's ready, your cousin owes me money, I saw the tattoo. Call me."
 
-import os
 
-ENTRY = (
-    "Grandma texted: \"I hid the Wi-Fi password in the Bible; it's the only place "
-    "you never look, and Jesus already knows it.\""
-)
+CHAR_LIMIT = 120
+
+
+def validate(entry: str) -> str:
+    if len(entry) > CHAR_LIMIT:
+        raise SystemExit(f"text too long: {len(entry)}/{CHAR_LIMIT} chars")
+    if "\n" in entry:
+        raise SystemExit("grandma sends one line only")
+    return entry
 
 
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
